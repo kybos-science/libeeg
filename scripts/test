@@ -11,4 +11,4 @@ for file in tests/analysis.c tests/host.c examples/c/host.c; do
     .zig-cache/c-host
 done
 zig build -Dshared=true -Doptimize=ReleaseFast
-python3 -m unittest discover -s tests -v
+PYTHONPATH=python python3 -m unittest discover -s tests -v

@@ -1,0 +1,5 @@
+module CLibEEG {
+    header "../include/eeg.h"
+    header "../include/eeg_analysis.h"
+    export *
+}

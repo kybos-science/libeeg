@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kybos-libeeg"
+version = "0.3.0"
+description = "Optional Bluetooth and Lab Streaming Layer hosts for the libeeg native library"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ble = ["bleak>=1,<4"]
+lsl = ["pylsl>=1.17,<2"]
+
+[project.scripts]
+libeeg-lsl = "libeeg.lsl:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]

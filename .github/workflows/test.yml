@@ -20,6 +20,19 @@ jobs:
       - run: ./scripts/test
       - run: ./scripts/bench
 
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - name: Compile Android adapter, exercise JNI and link arm64 with the NDK
+        run: |
+          test -d "$ANDROID_NDK_HOME"
+          ./android/test.sh
+
   cross:
     name: cross (${{ matrix.target }})
     runs-on: ubuntu-latest
