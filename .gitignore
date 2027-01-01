@@ -5,3 +5,8 @@ __pycache__/
 .DS_Store
 /host
 /bench
+
+*.egg-info/
+/build/
+/dist/
+uv.lock

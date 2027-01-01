@@ -1,6 +1,15 @@
 # libeeg
 
-An experimental Zig library for event-driven EEG acquisition. It exposes the same synchronous interface to Zig and C hosts. The first driver targets **Muse S Athena** with preset `p1041`. The library has no runtime dependencies, background threads, heap allocations or polling. The host owns the radio and the buffers.
+A cross-platform Zig library for event-driven EEG acquisition and analysis. The first driver targets **Muse S Athena** with preset `p1041`. Embed the decoder using Zig or the C ABI. The decoder uses no heap, worker threads or polling. Analysis allocates its workspace at setup.
+
+## Connect a headset
+
+- [Python Bluetooth](docs/bluetooth.md) handles discovery, connection, streaming and retries on macOS, Windows and Linux.
+- [Android Bluetooth GATT](android/README.md) connects from Java or Kotlin using the native Zig decoder through JNI.
+- [Swift and CoreBluetooth](apple/README.md) connect directly from an iOS or macOS app.
+- [Lab Streaming Layer](docs/lsl.md) lets a single desktop connection feed Farfield, LabRecorder and other research tools. Test the complete flow with synthetic data before connecting a headset.
+
+These adapters are optional. Hosts that already own the radio can feed notifications directly.
 
 Zig consumers can import `dep.module("eeg")` as shown in the [downstream project](tests/downstream/build.zig). C and Python consumers should rebuild with **ABI 2** for rejection diagnostics. See the [driver contract](docs/drivers.md) for migration and event lifetimes.
 
