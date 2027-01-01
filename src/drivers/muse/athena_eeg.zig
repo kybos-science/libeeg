@@ -14,7 +14,7 @@ pub fn decode(tag: u8, payload: []const u8) error{ UnknownTag, InvalidLength }!B
     if (payload.len != 28) return error.InvalidLength;
 
     var raw: [16]u16 = undefined;
-    @import("unpack.zig").unpack(payload, &raw) catch unreachable;
+    @import("../../packing.zig").unpack(payload, &raw) catch unreachable;
     return switch (tag) {
         0x11 => .{ .eeg4 = @bitCast(raw) },
         0x12 => .{ .eeg8 = @bitCast(raw) },

@@ -7,6 +7,12 @@ extern "C" {
 #endif
 
 enum { EEG_OK = 0, EEG_LENGTH = 1, EEG_CAPACITY = 2, EEG_NULL = 3 };
+#define EEG_ABI_VERSION 2
+enum { EEG_HAS_SEQUENCE = 1, EEG_HAS_TAG = 2 };
+enum {
+    EEG_NO_ERROR = 0, EEG_INVALID_PACKET_LENGTH, EEG_TRUNCATED_PACKET,
+    EEG_TRUNCATED_HEADER, EEG_TRUNCATED_PAYLOAD, EEG_UNKNOWN_TAG
+};
 /* Host supplies a monotonic receive time, connection epoch, unique arrival
    ordinal and source ID (e.g. characteristic). */
 typedef struct {
@@ -19,12 +25,16 @@ enum { EEG_SAMPLES = 1, EEG_AUX = 2, EEG_REJECTED = 3 };
 /* Pointers expire when the synchronous callback returns.
    Counts are interleaved by frame. AUX and REJECTED have no counts.
    offset and length refer to bytes in message. sequence/tag are device
-   values. Each rejected span invalidates continuity. */
+   values when EEG_HAS_SEQUENCE and EEG_HAS_TAG are set in flags.
+   packet_offset is relative to message start. On rejection reason is
+   nonzero and the indicated span invalidates continuity. */
 typedef struct {
     const eeg_message *message;
     const int32_t *counts;
     size_t offset, length;
     uint32_t kind, sequence, tag, channels, frames;
+    size_t packet_offset;
+    uint32_t reason, flags;
 } eeg_event;
 typedef void (*eeg_emit)(void *, const eeg_event *);
 typedef int (*eeg_decode)(const eeg_message *, eeg_emit, void *);

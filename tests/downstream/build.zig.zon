@@ -1,0 +1,8 @@
+.{
+    .fingerprint = 0x705b372755626a99,
+    .name = .consumer,
+    .version = "0.0.0",
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{ .libeeg = .{ .path = "../.." } },
+    .paths = .{ "build.zig", "build.zig.zon", "consumer.zig" },
+}

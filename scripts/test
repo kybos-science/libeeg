@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+zig fmt --check build.zig build.zig.zon src tests/downstream/*.zig tests/downstream/build.zig.zon
+zig build test --summary all
+zig build test -Doptimize=ReleaseFast --summary all
+(cd tests/downstream && zig build --summary all)
+zig build -Doptimize=ReleaseFast
+for file in tests/host.c examples/c/host.c; do
+    "${CC:-cc}" -std=c11 -O2 -Wall -Wextra -Werror -DNDEBUG -Izig-out/include "$file" zig-out/lib/libeeg.a -o .zig-cache/c-host
+    .zig-cache/c-host
+done
+zig build -Dshared=true -Doptimize=ReleaseFast
+python3 -m unittest discover -s tests -v

@@ -38,7 +38,7 @@ pub const stop = command("h", 0);
 /// Returns the encoded length (up to 7 bytes), 0 at the end of startup, or
 /// -1 for invalid arguments. Both outputs are required and written only when
 /// returning a positive length. The stop command is independent of startup.
-pub export fn eeg_athena_command(index: u32, dst: ?[*]u8, capacity: usize, delay_ms: ?*u32) c_int {
+pub fn encode(index: u32, dst: ?[*]u8, capacity: usize, delay_ms: ?*u32) callconv(.c) c_int {
     const step = switch (index) {
         0...startup.len - 1 => startup[index],
         startup.len => return 0,
@@ -61,7 +61,7 @@ test "p1041 write sequence, pacing and stop" {
         var buf: [8]u8 = @splat(0xff);
         var ms: u32 = 999;
         const index: u32 = if (i == 9) 255 else @intCast(i);
-        const len = eeg_athena_command(index, &buf, expected.len, &ms);
+        const len = encode(index, &buf, expected.len, &ms);
         try std.testing.expectEqual(@as(c_int, @intCast(expected.len)), len);
         try std.testing.expectEqualSlices(u8, expected, buf[0..expected.len]);
         try std.testing.expectEqual(0xff, buf[expected.len]);
@@ -72,11 +72,11 @@ test "p1041 write sequence, pacing and stop" {
 test "end marker and invalid arguments leave outputs untouched" {
     var buf: [7]u8 = @splat(0xab);
     var ms: u32 = 123;
-    try std.testing.expectEqual(0, eeg_athena_command(9, &buf, 7, &ms));
-    try std.testing.expectEqual(-1, eeg_athena_command(10, &buf, 7, &ms));
-    try std.testing.expectEqual(-1, eeg_athena_command(3, &buf, 6, &ms));
-    try std.testing.expectEqual(-1, eeg_athena_command(3, null, 7, &ms));
-    try std.testing.expectEqual(-1, eeg_athena_command(3, &buf, 7, null));
+    try std.testing.expectEqual(0, encode(9, &buf, 7, &ms));
+    try std.testing.expectEqual(-1, encode(10, &buf, 7, &ms));
+    try std.testing.expectEqual(-1, encode(3, &buf, 6, &ms));
+    try std.testing.expectEqual(-1, encode(3, null, 7, &ms));
+    try std.testing.expectEqual(-1, encode(3, &buf, 7, null));
     try std.testing.expectEqual(123, ms);
     for (buf) |b| try std.testing.expectEqual(0xab, b);
 }
