@@ -1,0 +1,12 @@
+libeeg
+Copyright Kybos Science and libeeg contributors
+
+Independent implementation. Muse and Muse S are trademarks of Interaxon Inc.
+This project has no affiliation with or endorsement from Interaxon.
+
+The Athena profile draws on protocol observations documented by Dominique
+Makowski and OpenMuse contributors, BlueMuse contributors and the muse-lsl
+community. OpenMuse served as an independent comparison for packed values.
+https://github.com/DominiqueMakowski/OpenMuse/tree/a9be252188321e269537eabf609bc207be293f8c
+https://github.com/kowalej/BlueMuse
+https://github.com/alexandrebarachant/muse-lsl/pull/228

@@ -1,0 +1,7 @@
+.zig-cache/
+zig-out/
+__pycache__/
+.venv/
+.DS_Store
+/host
+/bench
