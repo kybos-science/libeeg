@@ -15,7 +15,7 @@ Use Zig 0.17.1. The default build installs a static library and [eeg.h](include/
 ```sh
 zig build test
 zig build -Doptimize=ReleaseFast
-cc -std=c11 -O2 -Izig-out/include examples/c/host.c zig-out/lib/libeeg.a -o host
+cc -std=c11 -O2 -Izig-out/include examples/c/host.c zig-out/lib/libeeg.a -lm -o host
 ./host
 ```
 
