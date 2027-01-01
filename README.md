@@ -4,6 +4,10 @@ An experimental Zig library for event-driven EEG acquisition. It exposes the sam
 
 Zig consumers can import `dep.module("eeg")` as shown in the [downstream project](tests/downstream/build.zig). C and Python consumers should rebuild with **ABI 2** for rejection diagnostics. See the [driver contract](docs/drivers.md) for migration and event lifetimes.
 
+## Signal analysis
+
+The optional [analysis API](docs/analysis.md) accepts driver messages or already ordered counts. It reports quality failures, RMS, five band powers, a per-person calibration and recent statistics. It leaves downstream actions to the host. Include [eeg_analysis.h](include/eeg_analysis.h) for C or use `eeg.analysis` in Zig.
+
 ## Try it
 
 Use Zig 0.17.1. The default build installs a static library and [eeg.h](include/eeg.h) under `zig-out`.

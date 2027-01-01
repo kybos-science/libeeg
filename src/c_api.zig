@@ -36,3 +36,7 @@ test "C boundaries and atomic rejection" {
 test {
     _ = eeg;
 }
+
+comptime {
+    _ = @import("analysis_c.zig");
+}

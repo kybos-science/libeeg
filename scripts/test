@@ -6,8 +6,8 @@ zig build test --summary all
 zig build test -Doptimize=ReleaseFast --summary all
 (cd tests/downstream && zig build --summary all)
 zig build -Doptimize=ReleaseFast
-for file in tests/host.c examples/c/host.c; do
-    "${CC:-cc}" -std=c11 -O2 -Wall -Wextra -Werror -DNDEBUG -Izig-out/include "$file" zig-out/lib/libeeg.a -o .zig-cache/c-host
+for file in tests/analysis.c tests/host.c examples/c/host.c; do
+    "${CC:-cc}" -std=c11 -O2 -Wall -Wextra -Werror -DNDEBUG -Izig-out/include "$file" zig-out/lib/libeeg.a -lm -o .zig-cache/c-host
     .zig-cache/c-host
 done
 zig build -Dshared=true -Doptimize=ReleaseFast
