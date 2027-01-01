@@ -17,3 +17,12 @@ test "published module feeds a consumer without the C library" {
     try std.testing.expectEqual(0, driver.decode(&message, receive, &frames));
     try std.testing.expectEqual(2, frames);
 }
+
+test "public analysis accepts raw samples from another source" {
+    var a = eeg.analysis.Analyzer.init(.{ .window = 2, .baseline_windows = 0, .low = -32768, .high = 32767 }) orelse unreachable;
+    try std.testing.expect(a.push(-12, true, .{ .ordinal = 1 }) == null);
+    const f = a.push(12, true, .{ .ordinal = 2 }).?;
+    try std.testing.expectEqual(.clean, f.quality);
+    try std.testing.expectEqual(12, f.values[0]);
+    try std.testing.expectEqual(0, f.spectral);
+}

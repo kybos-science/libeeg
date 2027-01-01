@@ -9,6 +9,7 @@ pub const Reason = enum(u32) {
 };
 pub const has_sequence: u32 = 1;
 pub const has_tag: u32 = 2;
+pub const motion: u32 = 4;
 
 pub const Message = extern struct {
     epoch: u64,

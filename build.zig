@@ -21,6 +21,7 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(lib);
     b.installFile("include/eeg.h", "include/eeg.h");
+    b.installFile("include/eeg_analysis.h", "include/eeg_analysis.h");
     const tests = b.addRunArtifact(b.addTest(.{ .root_module = module }));
     b.step("test", "Run native tests").dependOn(&tests.step);
 }

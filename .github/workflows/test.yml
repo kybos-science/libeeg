@@ -49,3 +49,4 @@ jobs:
           test -s "$archive"
           test -n "$(zig ar t "$archive")"
           cmp include/eeg.h zig-out/include/eeg.h
+          cmp include/eeg_analysis.h zig-out/include/eeg_analysis.h

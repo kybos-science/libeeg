@@ -7,6 +7,19 @@ pub const control = @import("control.zig");
 pub const framing = @import("framing.zig");
 pub const driver = Driver{ .nominal_hz = 256, .decode = decode, .command = control.encode };
 
+// Athena 0x47: three little-endian records, each with acceleration XYZ
+// followed by gyro XYZ. Conservative raw motion hint, not a diagnosis.
+fn moving(payload: []const u8) bool {
+    const std = @import("std");
+    for (0..3) |frame| {
+        for (3..6) |axis| {
+            const offset = frame * 12 + axis * 2;
+            if (@abs(std.mem.readInt(i16, payload[offset..][0..2], .little)) >= 4096) return true;
+        }
+    }
+    return false;
+}
+
 fn rejection(msg: *const Message, it: *const framing.Iterator, err: framing.Error) Event {
     var event = Event{
         .message = msg,
@@ -60,6 +73,7 @@ fn decode(input: ?*const Message, callback: ?Emit, ctx: ?*anyopaque) callconv(.c
             .sequence = block.counter,
             .tag = block.tag,
         };
+        if (block.tag == 0x47 and moving(block.payload)) event.flags |= events.motion;
         var counts: [16]i32 = undefined;
         // Framing has checked the exact EEG payload length.
         if (block.eeg() catch unreachable) |samples| {

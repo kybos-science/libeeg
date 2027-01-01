@@ -1,7 +1,7 @@
 .{
     .fingerprint = 0x7a01bbc076cdb29a,
     .name = .eeg,
-    .version = "0.2.0",
+    .version = "0.3.0",
     .minimum_zig_version = "0.17.1",
     .paths = .{ "build.zig", "build.zig.zon", "src", "include", "LICENSE", "NOTICE" },
 }
