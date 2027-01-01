@@ -1,6 +1,10 @@
+[![libeeg](docs/mark.svg)](https://kybos.science/#libeeg)
+
 # libeeg
 
-A cross-platform Zig library for event-driven EEG acquisition and analysis. The first driver targets **Muse S Athena** with preset `p1041`. Embed the decoder using Zig or the C ABI. The decoder uses no heap, worker threads or polling. Analysis allocates its workspace at setup.
+libeeg is a high-performance, cross-platform Zig library for EEG acquisition and real-time signal analysis. The first driver targets **Muse S Athena** with preset `p1041`. Embed the decoder using Zig or the C ABI. The decoder uses no heap, worker threads or polling. Analysis allocates its workspace at setup.
+
+**Performance.** On an Apple M3, decoding synthetic Athena packets and analyzing one channel at 256 Hz took about **7 microseconds of CPU time per second of EEG**. [Reproduce the benchmark](#performance-and-portability).
 
 ## Connect a headset
 
@@ -61,7 +65,9 @@ On macOS or Linux with a C11 compiler, Python 3 and Zig installed, run `./script
 zig build -Dtarget=aarch64-ios -Dcpu=baseline -Doptimize=ReleaseFast
 ```
 
-The benchmark first checks unpacking, event order and sample values against a bit-by-bit reference. It times eight unpacking batch sizes and four 256 Hz profiles with two EEG blocks per message. The timed callback checksums every count, including in the mixed motion and rejected-tail cases. It excludes BLE, dispatch, feature extraction and energy use. To minimize wakeups, process delivered batches directly and avoid per-sample timers. Measure battery drain with the actual host, radio and workload.
+The [analysis benchmark](benchmarks/analysis.c) measured 6.987 µs of CPU time per second of synthetic input on Apple M3 with Zig 0.17.1 in ReleaseFast. It decodes eight-channel Athena packets and performs quality checks, FFT and calibration on one channel in 256-frame windows. This measures processing cost. Bluetooth delivery, window accumulation time and device battery use are outside the measurement.
+
+The separate [driver benchmark](benchmarks/bench.c) first checks unpacking, event order and sample values against a bit-by-bit reference. It times eight unpacking batch sizes and four 256 Hz profiles with two EEG blocks per message. The timed callback checksums every count, including in the mixed motion and rejected-tail cases. It excludes BLE, dispatch, feature extraction and energy use. To minimize wakeups, process delivered batches directly and avoid per-sample timers. Measure battery drain with the actual host, radio and workload.
 
 CI runs native tests on Linux and builds archives for ARM64 iOS, iOS Simulator, macOS, Android and Linux, plus x86-64 Windows GNU. Cross-compilation checks the library only. Live validation is limited to a single Athena with the macOS host. Other models, firmware variants and native mobile transports remain unverified.
 
